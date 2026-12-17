@@ -1,0 +1,47 @@
+{
+  "etiqueta": "Catálogos · Catalogue · Katalog",
+  "titulo": "Selecciona tu idioma",
+  "descripcion": "Elige el idioma para consultar o descargar nuestro catálogo.",
+  "idiomas": [
+    {
+      "codigo": "es",
+      "bandera": "🇪🇸",
+      "nombre": "ESPAÑOL",
+      "descripcion": "Catálogo en español",
+      "tituloCatalogo": "Catálogo en español",
+      "archivo": "catalogo-es.pdf"
+    },
+    {
+      "codigo": "en",
+      "bandera": "🇬🇧",
+      "nombre": "ENGLISH",
+      "descripcion": "Catalogue in English",
+      "tituloCatalogo": "English catalogue",
+      "archivo": "catalogo-en.pdf"
+    },
+    {
+      "codigo": "de",
+      "bandera": "🇩🇪",
+      "nombre": "DEUTSCH",
+      "descripcion": "Katalog auf Deutsch",
+      "tituloCatalogo": "Katalog auf Deutsch",
+      "archivo": "catalogo-de.pdf"
+    },
+    {
+      "codigo": "fr",
+      "bandera": "🇫🇷",
+      "nombre": "FRANÇAIS",
+      "descripcion": "Catalogue en français",
+      "tituloCatalogo": "Catalogue en français",
+      "archivo": "catalogo-fr.pdf"
+    },
+    {
+      "codigo": "ru",
+      "bandera": "🇷🇺",
+      "nombre": "РУССКИЙ",
+      "descripcion": "Каталог на русском",
+      "tituloCatalogo": "Каталог на русском",
+      "archivo": "catalogo-ru.pdf"
+    }
+  ]
+}
