@@ -1,0 +1,10 @@
+media:
+  input: .
+  output: /
+  categories: [image, document]
+
+content:
+  - name: homepage
+    label: Página principal
+    type: file
+    path: index.html
