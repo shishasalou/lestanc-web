@@ -20,6 +20,9 @@ content:
       - name: descripcion
         label: Descripción
         type: text
+      - name: logo
+        label: Logotipo de L'ESTANC
+        type: image
       - name: idiomas
         label: Idiomas
         type: object
