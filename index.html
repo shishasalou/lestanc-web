@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Catálogos de L'ESTANC en cinco idiomas.">
+<title>L'ESTANC · Catálogos</title>
+<style>
+:root{--ink:#171717;--muted:#6b7280;--paper:#f7f7f5;--line:#e5e5e2;--accent:#c51f26;--gold:#e5c400}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:26px 18px 8px;text-align:center}.brand{display:flex;align-items:center;justify-content:center;gap:12px}.brand img{width:64px;height:76px;object-fit:cover;object-position:center;border-radius:8px;background:#000}.brand strong{font-size:clamp(25px,5vw,36px);letter-spacing:.13em}.eyebrow{margin:8px 0 0;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+main{width:min(760px,calc(100% - 32px));margin:28px auto 60px}.intro{text-align:center;margin:0 auto 24px}.intro h1{font-size:clamp(25px,5vw,34px);line-height:1.15;margin:0 0 8px}.intro p{margin:0;color:var(--muted)}
+.languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lang{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 18px;min-height:78px;transition:.15s}.lang:hover,.lang:focus{border-color:#b9b9b2;transform:translateY(-1px);outline:none}.flag{font-size:27px}.lang b{display:block;letter-spacing:.04em}.lang small{color:var(--muted)}
+.viewer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.viewer h2{margin:0;font-size:21px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 15px;border-radius:9px;font-weight:650;font-size:14px}.btn.secondary{background:#fff;color:var(--ink)}.pdf{width:100%;height:min(78vh,900px);min-height:480px;border:1px solid var(--line);border-radius:9px;background:#eee}.back{display:inline-block;margin:0 0 14px;color:var(--ink);text-decoration:none;font-weight:600}.back:hover{text-decoration:underline}.note{text-align:center;color:var(--muted);font-size:12px;margin:20px 0 0}footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:520px){.languages{grid-template-columns:1fr}.brand img{width:54px;height:64px}.pdf{min-height:60vh}.viewer{padding:11px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="logo-lestanc.webp" alt="Símbolo de L'ESTANC"><strong>L’ESTANC</strong></div><p class="eyebrow">Catálogos · Catalogue · Katalog</p></header>
+<main id="app">
+<section id="home"><div class="intro"><h1>Selecciona tu idioma</h1><p>Elige el idioma para consultar o descargar nuestro catálogo.</p></div>
+<nav class="languages" aria-label="Seleccionar idioma">
+<a class="lang" href="?lang=es"><span class="flag">🇪🇸</span><span><b>ESPAÑOL</b><small>Catálogo en español</small></span></a>
+<a class="lang" href="?lang=en"><span class="flag">🇬🇧</span><span><b>ENGLISH</b><small>Catalogue in English</small></span></a>
+<a class="lang" href="?lang=de"><span class="flag">🇩🇪</span><span><b>DEUTSCH</b><small>Katalog auf Deutsch</small></span></a>
+<a class="lang" href="?lang=fr"><span class="flag">🇫🇷</span><span><b>FRANÇAIS</b><small>Catalogue en français</small></span></a>
+<a class="lang" href="?lang=ru"><span class="flag">🇷🇺</span><span><b>РУССКИЙ</b><small>Каталог на русском</small></span></a>
+</nav><p class="note">L’ESTANC · Catálogos digitales</p></section>
+<section id="catalogue" hidden><a class="back" href="./">← Volver a elegir idioma</a><div class="viewer"><div class="viewer-top"><h2 id="catalogue-title">Catálogo</h2><div class="actions"><a class="btn secondary" id="open-pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" id="download-pdf" download>Descargar PDF</a></div></div><iframe class="pdf" id="pdf-frame" title="Visor del catálogo PDF"></iframe></div></section>
+</main><footer>L’ESTANC</footer>
+<script>
+const data={es:{title:'Catálogo en español',file:'catalogo-es.pdf'},en:{title:'English catalogue',file:'catalogo-en.pdf'},de:{title:'Katalog auf Deutsch',file:'catalogo-de.pdf'},fr:{title:'Catalogue en français',file:'catalogo-fr.pdf'},ru:{title:'Каталог на русском',file:'catalogo-ru.pdf'}};
+const lang=new URLSearchParams(location.search).get('lang');
+if(data[lang]){document.documentElement.lang=lang;document.getElementById('home').hidden=true;document.getElementById('catalogue').hidden=false;document.getElementById('catalogue-title').textContent=data[lang].title;const url=data[lang].file;document.getElementById('pdf-frame').src=url+'#view=FitH';document.getElementById('open-pdf').href=url;document.getElementById('download-pdf').href=url;document.title='L’ESTANC · '+data[lang].title;}
+</script>
+</body></html>

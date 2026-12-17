@@ -1,0 +1,20 @@
+L'ESTANC — WEB DE CATÁLOGOS
+
+Contenido:
+- index.html: portada con selector de cinco idiomas y visor PDF.
+- catalogo-es.pdf / en / de / fr / ru: catálogos definitivos recibidos.
+- logo-lestanc.webp: imagen del logotipo facilitada por el usuario.
+
+PUBLICACIÓN GRATUITA EN CLOUDFLARE PAGES (Direct Upload)
+1. Crear una cuenta gratuita en https://dash.cloudflare.com/sign-up
+2. Ir a Workers & Pages > Create application > Pages > Direct Upload (o Upload assets).
+3. Crear el proyecto, por ejemplo "lestanc-catalogos".
+4. Subir el CONTENIDO de esta carpeta (index.html, logo y los cinco PDF), no la carpeta ZIP.
+5. Publicar. Cloudflare asignará una dirección del tipo https://NOMBRE.pages.dev.
+6. Probar la dirección en móvil y ordenador. El QR definitivo debe apuntar a la dirección raíz, sin ?lang=...
+
+ACTUALIZAR UN CATÁLOGO
+Sustituir el PDF correspondiente manteniendo exactamente su nombre y volver a publicar los archivos del sitio. No cambiará la dirección principal ni será necesario cambiar el QR.
+
+IMPORTANTE
+La web está preparada, pero todavía NO está publicada. La dirección pages.dev y el QR solo existirán después de completar la publicación desde una cuenta de Cloudflare. El dominio lestanc.com no está incluido ni comprado.
