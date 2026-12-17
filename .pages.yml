@@ -1,10 +1,51 @@
+
 media:
   input: .
   output: /
   categories: [image, document]
 
 content:
-  - name: homepage
-    label: Página principal
+  - name: textos
+    label: Textos de L'ESTANC
     type: file
-    path: index.html
+    path: catalogos.json
+    format: json
+    fields:
+      - name: etiqueta
+        label: Etiqueta superior
+        type: string
+      - name: titulo
+        label: Título principal
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: idiomas
+        label: Idiomas
+        type: object
+        list: true
+        fields:
+          - name: codigo
+            label: Código
+            type: string
+            readonly: true
+          - name: bandera
+            label: Bandera
+            type: string
+          - name: nombre
+            label: Nombre del idioma
+            type: string
+          - name: descripcion
+            label: Descripción del catálogo
+            type: string
+          - name: tituloCatalogo
+            label: Título del catálogo
+            type: string
+          - name: archivo
+            label: Archivo PDF
+            type: string
+            readonly: true
+
+settings:
+  content:
+    merge: true
