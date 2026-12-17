@@ -37,6 +37,7 @@ async function iniciarCatalogos() {
     const contenido = await respuesta.json();
 
     document.querySelector('.eyebrow').textContent = contenido.etiqueta;
+    document.querySelector('.brand img').src = contenido.logo;
     document.querySelector('.intro h1').textContent = contenido.titulo;
     document.querySelector('.intro p').textContent = contenido.descripcion;
 
