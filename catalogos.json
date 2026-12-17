@@ -7,9 +7,9 @@
       "codigo": "es",
       "bandera": "🇪🇸",
       "nombre": "ESPAÑOL",
-      "descripcion": "Catálogo en español",
+      "descripcion": "Prueba de edición",
       "tituloCatalogo": "Catálogo en español",
-      "archivo": "catalogo-es.pdf"
+      "archivo": "/catalogo-es.pdf"
     },
     {
       "codigo": "en",
@@ -17,7 +17,7 @@
       "nombre": "ENGLISH",
       "descripcion": "Catalogue in English",
       "tituloCatalogo": "English catalogue",
-      "archivo": "catalogo-en.pdf"
+      "archivo": "/catalogo-en.pdf"
     },
     {
       "codigo": "de",
@@ -25,7 +25,7 @@
       "nombre": "DEUTSCH",
       "descripcion": "Katalog auf Deutsch",
       "tituloCatalogo": "Katalog auf Deutsch",
-      "archivo": "catalogo-de.pdf"
+      "archivo": "/catalogo-de.pdf"
     },
     {
       "codigo": "fr",
@@ -33,7 +33,7 @@
       "nombre": "FRANÇAIS",
       "descripcion": "Catalogue en français",
       "tituloCatalogo": "Catalogue en français",
-      "archivo": "catalogo-fr.pdf"
+      "archivo": "/catalogo-fr.pdf"
     },
     {
       "codigo": "ru",
@@ -41,7 +41,7 @@
       "nombre": "РУССКИЙ",
       "descripcion": "Каталог на русском",
       "tituloCatalogo": "Каталог на русском",
-      "archivo": "catalogo-ru.pdf"
+      "archivo": "/catalogo-ru.pdf"
     }
   ]
 }
