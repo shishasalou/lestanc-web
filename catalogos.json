@@ -2,6 +2,7 @@
   "etiqueta": "Catálogos · Catalogue · Katalog",
   "titulo": "Selecciona tu idioma",
   "descripcion": "Elige el idioma para consultar o descargar nuestro catálogo.",
+  "logo": "/logo-lestanc.webp",
   "idiomas": [
     {
       "codigo": "es",
