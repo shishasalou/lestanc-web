@@ -1,2 +1,2 @@
 # lestanc-web
-Conexión de Cloudflare configurada
+Conexión de Cloudflare configurada.
