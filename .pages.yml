@@ -43,8 +43,9 @@ content:
             type: string
           - name: archivo
             label: Archivo PDF
-            type: string
-            readonly: true
+            type: file
+            options:
+              extensions: [pdf]
 
 settings:
   content:
