@@ -27,9 +27,71 @@ main{width:min(760px,calc(100% - 32px));margin:28px auto 60px}.intro{text-align:
 </nav><p class="note">L’ESTANC · Catálogos digitales</p></section>
 <section id="catalogue" hidden><a class="back" href="./">← Volver a elegir idioma</a><div class="viewer"><div class="viewer-top"><h2 id="catalogue-title">Catálogo</h2><div class="actions"><a class="btn secondary" id="open-pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" id="download-pdf" download>Descargar PDF</a></div></div><iframe class="pdf" id="pdf-frame" title="Visor del catálogo PDF"></iframe></div></section>
 </main><footer>L’ESTANC</footer>
+
 <script>
-const data={es:{title:'Catálogo en español',file:'catalogo-es.pdf'},en:{title:'English catalogue',file:'catalogo-en.pdf'},de:{title:'Katalog auf Deutsch',file:'catalogo-de.pdf'},fr:{title:'Catalogue en français',file:'catalogo-fr.pdf'},ru:{title:'Каталог на русском',file:'catalogo-ru.pdf'}};
-const lang=new URLSearchParams(location.search).get('lang');
-if(data[lang]){document.documentElement.lang=lang;document.getElementById('home').hidden=true;document.getElementById('catalogue').hidden=false;document.getElementById('catalogue-title').textContent=data[lang].title;const url=data[lang].file;document.getElementById('pdf-frame').src=url+'#view=FitH';document.getElementById('open-pdf').href=url;document.getElementById('download-pdf').href=url;document.title='L’ESTANC · '+data[lang].title;}
+async function iniciarCatalogos() {
+  try {
+    const respuesta = await fetch('catalogos.json');
+    if (!respuesta.ok) throw new Error('No se pudo cargar catalogos.json');
+
+    const contenido = await respuesta.json();
+
+    document.querySelector('.eyebrow').textContent = contenido.etiqueta;
+    document.querySelector('.intro h1').textContent = contenido.titulo;
+    document.querySelector('.intro p').textContent = contenido.descripcion;
+
+    const nav = document.querySelector('.languages');
+    nav.replaceChildren();
+
+    const data = {};
+
+    contenido.idiomas.forEach(item => {
+      data[item.codigo] = item;
+
+      const enlace = document.createElement('a');
+      enlace.className = 'lang';
+      enlace.href = '?lang=' + encodeURIComponent(item.codigo);
+
+      const bandera = document.createElement('span');
+      bandera.className = 'flag';
+      bandera.textContent = item.bandera;
+
+      const textos = document.createElement('span');
+      const nombre = document.createElement('b');
+      nombre.textContent = item.nombre;
+
+      const descripcion = document.createElement('small');
+      descripcion.textContent = item.descripcion;
+
+      textos.append(nombre, descripcion);
+      enlace.append(bandera, textos);
+      nav.append(enlace);
+    });
+
+    const lang = new URLSearchParams(location.search).get('lang');
+    if (data[lang]) {
+      const item = data[lang];
+
+      document.documentElement.lang = lang;
+      document.getElementById('home').hidden = true;
+      document.getElementById('catalogue').hidden = false;
+
+      document.getElementById('catalogue-title').textContent =
+        item.tituloCatalogo;
+
+      const url = item.archivo;
+      document.getElementById('pdf-frame').src = url + '#view=FitH';
+      document.getElementById('open-pdf').href = url;
+      document.getElementById('download-pdf').href = url;
+
+      document.title = 'L’ESTANC · ' + item.tituloCatalogo;
+    }
+  } catch (error) {
+    console.error('Error al cargar los catálogos:', error);
+  }
+}
+
+iniciarCatalogos();
 </script>
+
 </body></html>
